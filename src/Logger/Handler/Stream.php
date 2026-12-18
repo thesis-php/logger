@@ -2,20 +2,21 @@
 
 declare(strict_types=1);
 
-namespace Thesis\Logger;
+namespace Thesis\Logger\Handler;
 
 use Thesis\Async\Cancelled;
 use Thesis\Async\FiberLocal;
 use Thesis\Io\IoException;
 use Thesis\Io\Writer;
-use Thesis\Logger\Formatter\Json;
+use Thesis\Logger\Formatter;
+use Thesis\Logger\Handler;
 
 /**
  * Formats and writes records on the calling fiber.
  *
  * @api
  */
-final readonly class StreamHandler implements Handler
+final readonly class Stream implements Handler
 {
     /**
      * @var FiberLocal<bool>
@@ -24,7 +25,7 @@ final readonly class StreamHandler implements Handler
 
     public function __construct(
         private Writer $output,
-        private Formatter $formatter = new Json(),
+        private Formatter $formatter = new Formatter\Json(),
     ) {
         $this->writing = new FiberLocal(false);
     }
